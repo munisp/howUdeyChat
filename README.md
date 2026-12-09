@@ -67,12 +67,14 @@ packages/e2eetrust/      device identity, SAS verification, care-circle social r
 packages/mediagov/       compression tiers with diagnostic floors; stated data budgets
 packages/d2drelay/       opportunistic device-to-device sync protocol (BLE/Nearby binding)
 packages/voicetriage/    store-and-forward voice triage with per-language red flags
+packages/medasr/         medical ASR seam — live stated unverified, canned pinned data, DRAFT transcripts
+packages/coughtriage/    cough screening triage — 5-lang TB lexicon, declared biomarkers, never diagnosis
 apps/pwa/               the app — service worker, offline shell, i18n, renderers
 apps/console/           staff console — claim escalations, chat/call patients
 apps/android/           Capacitor shell (build notes)
 apps/ios/               Capacitor shell (build notes)
 relay/                  Go store-and-forward relay (clinic hotspot / LGA edge)
-                        + mesh.go: relay-to-relay forwarding with HMAC hop chain
++ mesh.go: relay-to-relay forwarding with HMAC hop chain
 admin/                  Go provisioning & management service (registration desk)
 core/huc-core/          Rust crypto/util core — SHA-256, HMAC, ct-compare (pure std)
 demo/                   offline-chat: e2e against a simulated Nigerian network
@@ -280,11 +282,19 @@ anti-entropy over injectable links (BLE/Nearby binding deployment-side):
 manifest exchange, checksum-verified payloads, hop horizon 4, chaos-tested
 drops · **voicetriage@1.0.0** — voice-note triage: the audio is the record,
 untranscribed queues for human listen (stated), red-flag lexicon per
-language, duty board emergencies-first · **CI**: mobile-build workflow
+language, duty board emergencies-first · **medasr@1.0.0** — medical
+speech-recognition seam: live transcription stated unverified (never a
+silent fallback), canned transcripts pinned operator-ratified data keyed
+by mxc ref, every transcript a DRAFT interpretation (commit refuses),
+absence is not a value · **coughtriage@1.0.0** — cough screening triage:
+five-language TB-screen lexicon with the fired phrase named, acoustic
+biomarkers declared never guessed, whoop screens positive outright,
+screening books a test never names a disease, k-anonymity duty board ·
+**CI**: mobile-build workflow
 produces the Android APK per push (JS suite gates the build); iOS sync
 verified unsigned (signing is release-side, stated).
 
-Suite: 194 node tests across 27 files + Go relay green (incl. -race).
+Suite: 217 node tests across 29 files + Go relay green (incl. -race).
 
 ## Doctrine
 
